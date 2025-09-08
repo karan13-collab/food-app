@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:projects/models/category_model.dart';
 import 'package:projects/models/diet_model.dart';
+import 'package:projects/pages/honey_pancake.dart';
 
 class HomePage extends StatelessWidget {
   HomePage({super.key});
@@ -189,16 +190,18 @@ class HomePage extends StatelessWidget {
                         padding: const EdgeInsets.only(top:5.0,bottom: 10.0),
                         child: Container(
                           height: 35,
-                          width: 130,
+                          width: 80,
                           child: Center(
-                            child: Text(
-                              'View',
-                              style: TextStyle(
-                                color: diets[index].viewSelected? Colors.white:Color(0xffC588F2),
-                                fontWeight: FontWeight.w600,
-                                fontSize: 14
-                              ),
-                            ),
+                            child: ElevatedButton(
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (context) => const HoneyPancakeDetailPage()),
+                                );
+                              },
+                              child: const Text("View"),
+                            )
+
                           ),
                           decoration: BoxDecoration(
                             gradient: LinearGradient(colors: [diets[index].viewSelected?Color(0xff9DCEFF):Colors.transparent,
